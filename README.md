@@ -573,7 +573,7 @@ Detected SP bounding boxes (`class_id=5`) are cropped, resampled to $128 \times 
 
 ## Demo Application
 
-The interactive application for HiTAD and the comparison models is maintained as a separate repository, **SDD: Spine Disorder Detective**: https://github.com/farhatmasood/SDD-Spine-Disorder-Detective
+The interactive application for HiTAD and the comparison models is maintained as a separate repository, **SDD: Spine Disorder Detective**: https://github.com/farhatmasood/SDD
 
 It provides single-image inference, GradCAM attention maps, degradation testing under simulated MRI artifacts, batch processing and training-curve plots, and ships with the trained checkpoints and sample mid-sagittal slices.
 
