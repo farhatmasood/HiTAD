@@ -5,8 +5,8 @@ setup(
     version="1.0.0",
     description=(
         "HiTAD: A Clinically Validated Hierarchical Two-Stage "
-        "Attention-Enhanced Architecture for Multi-Label Overlapping "
-        "Spinal Disorder Detection"
+        "Attention Detection Architecture for Resolving Multi-Label "
+        "Overlapping Spinal Disorders"
     ),
     long_description=open("README.md", encoding="utf-8").read(),
     long_description_content_type="text/markdown",

@@ -1,10 +1,10 @@
 """
-HiTAD: Two-Stage YOLO-Based Spinal Disorder Detection
-==========================================================
+HiTAD: Hierarchical Two-Stage Attention Detection for Spinal Disorders
+======================================================================
 
-A multi-scale, two-stage object detection framework for automated
-spinal disorder identification in lumbar MRI. Integrates Pfirrmann
-disc degeneration grading and Meyerding spondylolisthesis classification.
+A two-stage hierarchical object detection framework for 6-class
+multi-label spinal disorder identification (DDD, IVD_n, SS, SP, LDB, TDB)
+on mid-sagittal lumbar MRI, with optional grading metadata helpers.
 
 Modules:
     models   - Network architectures (HiTAD V1, V2, V3.3)

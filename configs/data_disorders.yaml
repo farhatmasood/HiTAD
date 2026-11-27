@@ -1,4 +1,4 @@
-# Dataset configuration — 6-class disorder detection
+# Dataset configuration: 6-class disorder detection
 # Paths are relative to the dataset root.  Override `path` on the command line
 # or set it to the absolute location of your dataset.
 

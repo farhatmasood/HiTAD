@@ -23,15 +23,15 @@ from PIL import Image
 
 CLASS_NAMES = ["DDD", "LDB", "Normal_IVD", "SS", "TDB", "Spondylolisthesis"]
 
-# Variable IoU thresholds per pathology pair.
+# Variable IoU thresholds per pathology pair (Table 1 of manuscript).
 # Lower threshold = more overlap expected between these two pathologies.
 PAIR_THRESHOLDS = {
-    ("DDD", "SS"): 0.20,              # Very high spatial overlap
-    ("DDD", "Spondylolisthesis"): 0.25,
-    ("LDB", "SS"): 0.25,
-    ("SS", "Spondylolisthesis"): 0.20,
-    ("DDD", "LDB"): 0.30,
-    ("LDB", "Spondylolisthesis"): 0.30,
+    ("LDB", "SS"): 0.18,
+    ("DDD", "SS"): 0.15,
+    ("LDB", "Spondylolisthesis"): 0.35,
+    ("DDD", "Spondylolisthesis"): 0.30,
+    ("DDD", "LDB"): 0.60,
+    ("DDD", "TDB"): 0.70,
 }
 DEFAULT_THRESHOLD = 0.50
 
@@ -40,19 +40,21 @@ DEFAULT_THRESHOLD = 0.50
 # Anatomical compatibility
 # ------------------------------------------------------------------
 
-# Compatibility scores (0-1) assessing how clinically plausible it is
-# for two pathologies to co-occur at the same level.
+# Empirical anatomical compatibility priors A(c_i, c_j) calibrated on the
+# training split (n=726 images). Pairs with A >= 0.30 and IoU >= tau_spatial
+# are treated as overlapping disorders.
 COMPATIBILITY = {
-    ("DDD", "SS"):                1.0,
-    ("DDD", "Spondylolisthesis"): 0.9,
-    ("LDB", "SS"):                0.8,
-    ("SS", "Spondylolisthesis"):  0.95,
-    ("DDD", "LDB"):               0.7,
-    ("LDB", "Spondylolisthesis"): 0.6,
-    ("Normal_IVD", "DDD"):         0.0,
-    ("Normal_IVD", "LDB"):         0.0,
-    ("Normal_IVD", "SS"):          0.2,
-    ("Normal_IVD", "Spondylolisthesis"): 0.1,
+    ("LDB", "SS"):                0.91,
+    ("DDD", "SS"):                0.35,
+    ("LDB", "Spondylolisthesis"): 0.98,
+    ("DDD", "Spondylolisthesis"): 0.41,
+    ("DDD", "LDB"):               0.18,
+    ("DDD", "TDB"):               0.10,
+    ("Normal_IVD", "DDD"):        0.0,
+    ("Normal_IVD", "LDB"):        0.0,
+    ("Normal_IVD", "SS"):         0.0,
+    ("Normal_IVD", "TDB"):        0.0,
+    ("Normal_IVD", "Spondylolisthesis"): 0.0,
 }
 
 

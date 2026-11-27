@@ -1,11 +1,11 @@
 """
 Two-stage detection loss for HiTAD V2 (DDE + MLDR).
 
-Stage 1 – Dense Disorder Estimation (DDE):
+Stage 1 - Disjoint Disorder Extractor (DDE):
     Grid-based assignment of ground truth to feature-map cells.
     Classification (BCE) + CIoU box regression + objectness.
 
-Stage 2 – Multi-Level Disorder Refinement (MLDR):
+Stage 2 - Multi-Label Disorder Refiner (MLDR):
     Proposal-based refinement with IoU-based positive matching.
     Classification (BCE) + Smooth-L1 box delta regression.
 

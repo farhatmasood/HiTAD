@@ -1,5 +1,5 @@
 """
-Generate a comprehensive computational table for all benchmarked models.
+Generate a computational comparison table for all benchmarked models.
 
 Outputs a LaTeX ``table*`` with Parameters, GFLOPs, GPU VRAM,
 and training times for every model in the study.
@@ -67,7 +67,7 @@ MODEL_DATA = {
         "framework": "Ultralytics", "backbone": "HGNetv2+Transformer",
     },
     "UNet++": {
-        "params_m": 48.99, "gflops": 259.04, "input_size": "384x384",
+        "params_m": 48.99, "gflops": 29.04, "input_size": "384x384",
         "task": "Semantic Seg", "tt_epoch_s": 14.31, "tt_total_hrs": 0.80,
         "framework": "SMP", "backbone": "ResNet-50",
     },
@@ -82,7 +82,7 @@ MODEL_DATA = {
         "framework": "SMP", "backbone": "PVT-v2-B2",
     },
     "Detectron2": {
-        "params_m": 71.74, "gflops": "Dynamic", "input_size": "Dynamic",
+        "params_m": 71.74, "gflops": 42.23, "input_size": "Dynamic",
         "task": "Detection", "tt_epoch_s": 22.47, "tt_total_hrs": 1.25,
         "framework": "Detectron2", "backbone": "ResNet-50+FPN",
     },

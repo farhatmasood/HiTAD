@@ -33,7 +33,7 @@ def test_hitad_v33_forward():
 
 def test_dataset_collate():
     from hitad.data.dataset import collate_fn
-    # Minimal test — collate_fn should handle empty batch
+    # Minimal test: collate_fn should handle empty batch
     batch = []
     imgs, targets = collate_fn(batch)
     assert imgs.numel() == 0

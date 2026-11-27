@@ -18,10 +18,10 @@ Output:
 
 Classes (6):
     0: DDD (Degenerative Disc Disease)
-    1: LDB (Lateral Disc Bulge)
+    1: LDB (Lumbar Disc Bulge)
     2: Normal_IVD (Normal Intervertebral Disc)
     3: SS  (Spinal Stenosis)
-    4: TDB (Transverse Disc Bulge)
+    4: TDB (Thoracic Disc Bulge)
     5: Spondylolisthesis
 """
 

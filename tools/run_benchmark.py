@@ -56,7 +56,7 @@ def train_model(name: str, weights: str, args):
     )
 
     metrics = model.val(data=args.data, split="test")
-    print(f"  {name} — mAP50={metrics.box.map50:.4f}  mAP50-95={metrics.box.map:.4f}")
+    print(f"  {name} - mAP50={metrics.box.map50:.4f}  mAP50-95={metrics.box.map:.4f}")
     return metrics
 
 
@@ -76,7 +76,7 @@ def main():
     selected = args.models or list(MODELS.keys())
     for name in selected:
         if name not in MODELS:
-            print(f"Unknown model: {name} — skipping")
+            print(f"Unknown model: {name} - skipping")
             continue
         train_model(name, MODELS[name], args)
 

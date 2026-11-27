@@ -4,12 +4,12 @@ Robustness Testing Module
 Evaluates model performance under realistic MRI degradation conditions.
 
 Simulates:
-    1. Gaussian Noise — thermal / electronic noise in MRI acquisition
-    2. Rician Noise — magnitude-based MRI noise model
-    3. Motion Artifacts — patient movement during scan
-    4. Intensity Bias Field — RF coil inhomogeneity (B1 field)
-    5. Gibbs Ringing — truncation artifacts from k-space
-    6. Contrast Variation — different scan protocols
+    1. Gaussian Noise: thermal / electronic noise in MRI acquisition
+    2. Rician Noise: magnitude-based MRI noise model
+    3. Motion Artifacts: patient movement during scan
+    4. Intensity Bias Field: RF coil inhomogeneity (B1 field)
+    5. Gibbs Ringing: truncation artifacts from k-space
+    6. Contrast Variation: different scan protocols
 
 References:
     Gudbjartsson & Patz, "The Rician Distribution of Noisy MRI Data",
@@ -92,7 +92,7 @@ class MRIDegradationSimulator:
     def add_rician_noise(
         image: np.ndarray, sigma: float = 20.0, seed: Optional[int] = None,
     ) -> np.ndarray:
-        """Rician noise — the true magnitude-MRI noise model."""
+        """Rician noise model for magnitude MRI."""
         if seed is not None:
             np.random.seed(seed)
         f = image.astype(np.float32)
@@ -109,7 +109,7 @@ class MRIDegradationSimulator:
         direction: str = "horizontal",
         seed: Optional[int] = None,
     ) -> np.ndarray:
-        """Simulate patient-movement–induced k-space phase errors."""
+        """Simulate patient-movement-induced k-space phase errors."""
         if seed is not None:
             np.random.seed(seed)
         if image.ndim == 3:
@@ -197,7 +197,7 @@ class MRIDegradationSimulator:
 
 class RobustnessEvaluator:
     """
-    Comprehensive robustness evaluation framework.
+    Evaluation suite for detection stability under simulated MRI degradations.
 
     Tests model performance across multiple degradation types and severity
     levels to assess clinical deployability.

@@ -1,7 +1,7 @@
 """
 Convert YOLO polygon / bbox annotations to COCO JSON format.
 
-Required by Detectron2 and RF-DETR baselines which expect COCO-style
+Required by Detectron2 baselines which expect COCO-style
 ``instances_{split}.json`` files.
 
 Usage::

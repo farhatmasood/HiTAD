@@ -2,8 +2,7 @@
 Detectron2 Cascade R-CNN training for lumbar spine disorder detection.
 
 Cascade R-CNN is chosen for its progressive refinement of overlapping boxes,
-which is critical since 100% of spinal MRI images contain multiple
-co-occurring pathologies at the same anatomical location.
+as many spinal MRI scans contain overlapping pathologies at the same vertebral level.
 
 Usage::
 
@@ -74,14 +73,14 @@ def build_config(args) -> object:
     cfg.merge_from_file(
         model_zoo.get_config_file("Misc/cascade_mask_rcnn_R_50_FPN_3x.yaml")
     )
-    # Disable mask head — dataset has bbox annotations only
+    # Disable mask head: dataset has bbox annotations only
     cfg.MODEL.MASK_ON = False
 
     cfg.DATASETS.TRAIN = ("spine_disorders_train",)
     cfg.DATASETS.TEST = ("spine_disorders_val",)
     cfg.DATALOADER.NUM_WORKERS = 4
 
-    # Weights — either local file or Detectron2 model-zoo URL
+    # Weights: either local file or Detectron2 model-zoo URL
     if args.weights and Path(args.weights).exists():
         cfg.MODEL.WEIGHTS = str(args.weights)
     else:
@@ -134,7 +133,7 @@ def train(args):
     cfg = build_config(args)
 
     print("=" * 70)
-    print("DETECTRON2  Cascade R-CNN  —  Spine Disorder Detection")
+    print("DETECTRON2  Cascade R-CNN  -  Spine Disorder Detection")
     print("=" * 70)
     print(f"  ROI NMS threshold : {cfg.MODEL.ROI_HEADS.NMS_THRESH_TEST}")
     print(f"  Score threshold   : {cfg.MODEL.ROI_HEADS.SCORE_THRESH_TEST}")

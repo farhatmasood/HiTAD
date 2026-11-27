@@ -2,13 +2,13 @@
 
 # HiTAD
 
-### A Clinically Validated Hierarchical Two-Stage Attention-Enhanced Architecture for Multi-Label Overlapping Spinal Disorder Detection
+### A Clinically Validated Hierarchical Two-Stage Attention Detection Architecture for Resolving Multi-Label Overlapping Spinal Disorders
 
 <p align="center">
   <img src="docs/GraphicalAbstract.png" alt="GraphicalAbstract" />
 </p>
 
-Visual representation of multi-label annotation pipeline for six spinal pathologies (above). HiTAD Framework, a foundational architecture illustrates a novel bi-staged hierarchical architecture, integrating attention-enhanced feature refinement with dual DDE and MLDR heads to mathematically disambiguate and precisely localize spatially overlapping disorders.
+Multi-label annotation workflow for six spinal pathologies (top) and the HiTAD two-stage hierarchical detection architecture combining a GELAN + R-ELAN backbone, P3/P4 Area Attention, Stage-1 DDE proposals, Stage-2 MLDR multi-label refinement, and class-aware Soft-NMS (bottom).
 
 
 
@@ -18,7 +18,7 @@ Visual representation of multi-label annotation pipeline for six spinal patholog
 [![Dataset](https://img.shields.io/badge/Dataset-Mendeley-orange.svg)](https://data.mendeley.com/datasets/9j9hmy8kbn/1)
 
 
-[**Paper**](#citation) · [**Dataset**](https://data.mendeley.com/datasets/9j9hmy8kbn/1) · [**Results**](#results)
+[**Paper**](#citation) · [**Supplementary Material**](docs/Supplementary.pdf) · [**Dataset**](https://data.mendeley.com/datasets/9j9hmy8kbn/1) · [**Results**](#results)
 
 </div>
 
@@ -26,12 +26,12 @@ Visual representation of multi-label annotation pipeline for six spinal patholog
 
 ## Highlights
 
-- **84.90% mAP₅₀₋₉₅** on internal dataset (1,038 multi-disorder MRI images, 8,991 annotations)
-- **79.08% mAP₅₀₋₉₅** on external cross-validation ([RSNA 2024 derivative](https://www.kaggle.com/competitions/rsna-2024-lumbar-spine-degenerative-classification/data), 300 images)
-- **4.78% improvement** over the second-best model (YOLOv26m) and **22.25%** over RT-DETR
-- **0.48s per scan** inference — 180× faster than expert clinicians (~90s)
-- Clinically validated by 2 radiologists and 1 spinal surgeon across 350 images (2,994 annotations)
-- Publicly available annotated [multi-disorder dataset](https://data.mendeley.com/datasets/9j9hmy8kbn/1) with 6 overlapping spinal pathologies
+- **84.90% mAP₅₀₋₉₅** on the internal test split (`1,038` T1- and T2-weighted mid-sagittal MR images from `515` patients, `8,991` annotations, patient-disjoint 70/20/10 split)
+- **84.93% accuracy**, **0.7834 Macro F1**, and **79.08% mAP₅₀₋₉₅** on external cross-validation ([RSNA 2024 derivative](https://www.kaggle.com/competitions/rsna-2024-lumbar-spine-degenerative-classification/data), `300` T2-weighted scans, `2,562` labels)
+- **4.78 percentage points** higher $\text{mAP}_{50-95}$ than the second-best detector (YOLOv26m, `80.12%`) and **22.25 percentage points** higher than RT-DETR-X (`62.65%`)
+- **0.48 s end-to-end latency** per scan (`486 ms` including I/O, preprocessing, both stages, and Soft-NMS) vs. `87.67–92.43 s` for clinicians
+- Independently benchmarked against two radiologists and one spinal surgeon across `350` scans (`2,994` annotations), matching Clinician 2 on overall accuracy (`0.881` vs. `0.890`, `p = 0.265`)
+- Publicly available annotated [multi-disorder dataset](https://data.mendeley.com/datasets/9j9hmy8kbn/1) covering six isolated and overlapping spinal pathologies
 
 ---
 
@@ -42,26 +42,26 @@ HiTAD detects **six** spinal pathologies from T1/T2-weighted mid-sagittal lumbar
 | Class ID | Abbreviation | Disorder | Annotations |
 |:--------:|:------------:|:---------|:-----------:|
 | 0 | **DDD** | Degenerative Disc Disease | 633 |
-| 1 | **IVDₙ** | Normal Intervertebral Disc | 4,131 |
-| 2 | **SS** | Spinal Stenosis | 1,921 |
-| 3 | **SP** | Spondylolisthesis | 122 |
-| 4 | **LDB** | Lumbar Disc Bulge | 2,033 |
-| 5 | **TDB** | Thoracic Disc Bulge | 151 |
+| 1 | **LDB** | Lumbar Disc Bulge | 2,033 |
+| 2 | **IVDₙ** | Normal Intervertebral Disc (`Normal_IVD`) | 4,131 |
+| 3 | **SS** | Spinal Stenosis | 1,921 |
+| 4 | **TDB** | Thoracic Disc Bulge | 151 |
+| 5 | **SP** | Spondylolisthesis (`Spondylolisthesis`) | 122 |
 
 <div align="center">
 <table>
 <tr>
-<td align="center"><img src="assets/disorders/ddd.png" width="180"/><br/><sub><b>(a) DDD</b> — IVD height loss</sub></td>
-<td align="center"><img src="assets/disorders/ldb.png" width="180"/><br/><sub><b>(b) LDB</b> — Disc Bulge</sub></td>
-<td align="center"><img src="assets/disorders/ss.png" width="180"/><br/><sub><b>(c) SS</b> — Canal narrowing</sub></td>
-<td align="center"><img src="assets/disorders/meyerding.png" width="180"/><br/><sub><b>(d) Meyerding Grading</b> — SP</sub></td>
+<td align="center"><img src="assets/disorders/ddd.png" width="180"/><br/><sub><b>(a) DDD:</b> IVD height loss</sub></td>
+<td align="center"><img src="assets/disorders/ldb.png" width="180"/><br/><sub><b>(b) LDB:</b> Disc bulge</sub></td>
+<td align="center"><img src="assets/disorders/ss.png" width="180"/><br/><sub><b>(c) SS:</b> Canal narrowing</sub></td>
+<td align="center"><img src="assets/disorders/meyerding.png" width="180"/><br/><sub><b>(d) Meyerding Grading:</b> SP</sub></td>
 </tr>
 </table>
 </div>
 
 ### Overlapping Disorders
 
-Lumbar spine disorders frequently co-occur at the same functional spinal unit (FSU). Our dataset contains **1,119 clinically validated overlapping disorder pairs** (49.3% of all pairs). A pair $(d_i, d_j)$ is classified as overlapping when **both** conditions are satisfied:
+Lumbar spine disorders frequently co-occur at the same functional spinal unit (FSU). Across the dataset, **1,119 retained pairs** (`49.3%` of FSU pairs) qualify as overlapping disorders. Empirical compatibility thresholds ($\tau_{\text{anat}} = 0.30$) and per-pair spatial thresholds ($\tau_{\text{spatial}}$) were fixed strictly on the training split ($n=726$) prior to validation and testing. Two detections form an overlapping disorder when **both** conditions hold:
 
 **(i) Anatomical Compatibility:**
 
@@ -71,12 +71,14 @@ $$\mathcal{A}(c_i, c_j) = \frac{|\{(\mathbf{b}, \mathbf{b}') : c(\mathbf{b}) = c
 
 $$\text{IoU}(\mathbf{b}_i, \mathbf{b}_j) \geq \tau_{\text{spatial}}$$
 
-| Pathology Pair | τ_spatial | Overlapping Pairs | Mean IoU | A(cᵢ,cⱼ) |
-|:---------------|:---------:|:-----------------:|:--------:|:---------:|
-| SS + LDB | 0.18 | 869 | 0.184 | 0.91 |
-| DDD + SS | 0.15 | 136 | 0.175 | 0.35 |
-| SP + LDB | 0.35 | 78 | 0.376 | 0.98 |
-| DDD + SP | 0.30 | 36 | 0.349 | 0.43 |
+| Pathology Pair | $\tau_{\text{spatial}}$ | Overlap ($\text{IoU}>0$, Train / Full) | Retained (Train / Full) | Mean IoU (Train / Full) | $\mathcal{A}(c_i,c_j)$ (Train / Full) |
+|:---------------|:---------:|:-----------------:|:--------:|:---------:|:---------:|
+| SS + LDB | 0.18 | 1,195 / 1,744 | 589 / 869 | 0.182 / 0.184 | 0.91 / 0.91 |
+| DDD + SS | 0.15 | 151 / 224 | 95 / 136 | 0.177 / 0.175 | 0.35 / 0.35 |
+| SP + LDB | 0.35 | 86 / 119 | 55 / 78 | 0.363 / 0.376 | 0.98 / 0.98 |
+| DDD + SP | 0.30 | 35 / 52 | 24 / 36 | 0.353 / 0.349 | 0.41 / 0.43 |
+| DDD + LDB | 0.60 | 77 / 118 | 0 / 0 | 0.602 / 0.620 | 0.18 / 0.19 |
+| DDD + TDB | 0.70 | 10 / 14 | 0 / 0 | 0.755 / 0.755 | 0.10 / 0.09 |
 
 <div align="center">
 <table>
@@ -96,44 +98,36 @@ $$\text{IoU}(\mathbf{b}_i, \mathbf{b}_j) \geq \tau_{\text{spatial}}$$
 <div align="center">
 <img src="assets/architecture.png" width="95%"/>
 <br/>
-<sub><b>HiTAD Architecture.</b> An augmented backbone (GELAN + R-ELAN) feeds multi-scale features through an FPN neck with Area Attention (A²). The novel bi-staged detection head employs a Disjoint Disorder Extractor (DDE) for non-overlapping disorders followed by a Multi-Label Disorder Refiner (MLDR) with RoI alignment for overlapping pathologies. Soft-NMS is applied during post-processing.</sub>
+<sub><b>HiTAD Architecture.</b> A hybrid GELAN + R-ELAN backbone feeds multi-scale features through an FPN neck with Area Attention (A²). The two-stage detection head applies a Stage-1 Disjoint Disorder Extractor (DDE) on non-overlapping cases to emit candidate FSU proposals, followed by a Stage-2 Multi-Label Disorder Refiner (MLDR) with 7×7 RoIAlign to detect all six classes and class-aware Gaussian Soft-NMS post-processing.</sub>
 </div>
 
-### Backbone — GELAN + R-ELAN
+### Backbone: GELAN + R-ELAN
 
-The backbone integrates **GELAN** (Generalized Efficient Layer Aggregation Network, from YOLOv9) for improved gradient propagation and **R-ELAN** (Residual Extended Layer Aggregation Network, from YOLOv12) for lightweight residual connections. It produces three feature maps at strides 8, 16, 32:
+Each T1- or T2-weighted mid-sagittal slice is resized and replicated to $384 \times 384 \times 3$ and processed independently without paired T1–T2 cross-modal fusion. The shared backbone integrates **GELAN** (from YOLOv9) for gradient propagation and **R-ELAN** (from YOLOv12) for residual aggregation, producing three feature maps at strides 8, 16, and 32:
 
 $$\{P_3, P_4, P_5\} \in \mathbb{R}^{48 \times 48},\ \mathbb{R}^{24 \times 24},\ \mathbb{R}^{12 \times 12}$$
 
-### Neck — FPN + Area Attention (A²)
+### Neck: FPN + Area Attention (A²)
 
-The Feature Pyramid Network neck is augmented with **Area Attention** modules at $P_3/P_4$ levels. Spinal pathologies range from alignment disorders (SP > 30mm) to micro-scale nerve root compressions (SS < 3mm). A² modules enhance focus on small, densely overlapping anatomical regions while preserving high-frequency edge details of the thecal sac required for SS detection. The output refined feature maps are $\{P_3', P_4', P_5'\}$.
+The Feature Pyramid Network neck incorporates R-ELAN blocks and **Area Attention (A²)** modules at $P_3/P_4$ levels, balancing fine dural boundaries (SS $< 3\,\text{mm}$) with large vertebral displacements (SP $> 30\,\text{mm}$). The output refined feature maps are $\{P_3', P_4', P_5'\}$.
 
-### Stage 1 — Disjoint Disorder Extractor (DDE)
+### Stage 1: Disjoint Disorder Extractor (DDE)
 
-DDE detects non-overlapping, isolated pathologies (IVDₙ, DDD, LDB, TDB) using a **softmax classifier** across three pyramid scales. The prediction tensor:
+Stage 1 processes non-overlapping cases via a decoupled **softmax classifier** and CIoU regression head over $\{P_3', P_4', P_5'\}$:
 
-$$\mathcal{Y}^{(1)} \in \mathbb{R}^{N_1 \times (C_1 + 4 + 1)}$$
+$$\mathcal{Y}^{(1)} \in \mathbb{R}^{N_1 \times (C_1 + 5)}$$
 
-where $N_1$ is the number of anchors, $C_1$ non-overlapping classes, 4 box parameters $(x, y, w, h)$, and 1 objectness score $\hat{o}_i$. The DDE loss combines Focal Loss for classification and CIoU for regression:
+where $N_1$ is the anchor count, $C_1$ is the class count, and $\hat{o}_i$ is the objectness score used to filter candidate FSU proposals $\hat{\mathcal{B}}^{(1)}$ ($\hat{o}_i \ge \tau_{\text{obj}}$). The DDE loss combines inverse-frequency Focal Loss and CIoU regression ($\lambda = 1.0$):
 
-$$\mathcal{L}_{\text{DDE}} = \mathcal{L}_{\text{FL}} + \lambda \cdot \mathcal{L}_{\text{reg}}$$
+$$\mathcal{L}_{\text{DDE}} = \mathcal{L}_{\text{FL}} + \frac{\lambda}{N_1}\sum_{i=1}^{N_1}\Big(1 - \text{IoU}(b_i, \hat{b}_i) + \frac{\rho^2(b_i, \hat{b}_i)}{c^2} + \alpha v\Big)$$
 
-**Focal Loss** addresses class imbalance (IVDₙ: 45.9% vs SP: 1.4%):
+**Focal Loss** addresses class imbalance ($\text{IVD}_n$: 45.9\% vs.\ SP: 1.36\%, TDB: 1.68\%, $w_k = 1/n_k$):
 
 $$\mathcal{L}_{\text{FL}} = -\frac{1}{N} \sum_{i=1}^{N} \sum_{k=1}^{6} w_k \cdot y_{ik} \cdot (1 - \hat{p}_{ik})^{\gamma} \cdot \log(\hat{p}_{ik})$$
 
-**CIoU Loss** ensures anatomically accurate bounding box localization:
+### Stage 2: Multi-Label Disorder Refiner (MLDR)
 
-$$\mathcal{L}_{\text{CIoU}} = 1 - \text{IoU}(b_i, \hat{b}_i) + \frac{\rho^2(b_i, \hat{b}_i)}{c^2} + \alpha v$$
-
-### Stage 2 — Multi-Label Disorder Refiner (MLDR)
-
-MLDR addresses **spatially overlapping co-occurring pathologies** (LDB+SS, SP+LDB, DDD+SS). It reuses DDE's multi-scale features via skip connections, performs **RoI alignment** on DDE proposals to extract fixed-size $7 \times 7$ feature maps, and applies **sigmoid-based multi-label classification**:
-
-$$\mathcal{Y}^{(2)} \in \mathbb{R}^{N_2 \times (C_2 + 4)}$$
-
-The MLDR loss uses Weighted Binary Cross-Entropy:
+Stage 2 pools $7 \times 7$ **RoIAlign** features $\mathcal{X}_i'$ from $\{P_3', P_4', P_5'\}$ for every candidate proposal $b_i \in \hat{\mathcal{B}}^{(1)}$ and detects **all six classes** ($C_2 = 6$: DDD, $\text{IVD}_n$, SS, SP, LDB, TDB) via independent **Bernoulli sigmoid** classifiers and refined box regression $\mathcal{Y}^{(2)} \in \mathbb{R}^{N_2 \times (C_2 + 4)}$. Isolated pathologies activate one sigmoid output, whereas co-occurring pathologies activate multiple concurrent labels under the training-calibrated rule ($\mathcal{A} \ge 0.30 \land \text{IoU} \ge \tau_{\text{spatial}}$). MLDR is trained with Weighted Binary Cross-Entropy ($\mathcal{L}_{\text{WBCE}}$, $w_k = 1/n_k$) plus CIoU regression, and predictions pass through class-aware Gaussian Soft-NMS ($\sigma = 0.5$):
 
 $$\mathcal{L}_{\text{WBCE}} = -\frac{1}{N_2} \sum_{i=1}^{N_2} \sum_{k=1}^{C_2} w_k \Big[ y_{ik} \log(\hat{p}_{ik}) + (1 - y_{ik}) \log(1 - \hat{p}_{ik}) \Big]$$
 
@@ -146,22 +140,22 @@ Backbone Features  X ← GELAN + R-ELAN(I)
     ↓
 {P₃', P₄', P₅'}  ← FPN-Neck with A²(X)
     ↓
-Ŷ⁽¹⁾ ← DDE-Head(P₃', P₄', P₅')         ← Stage 1: Softmax detection
+Ŷ⁽¹⁾ ← DDE-Head(P₃', P₄', P₅')         # Stage 1: non-overlapping cases
     ↓
-B̂⁽¹⁾ ← FilterDetections(Ŷ⁽¹⁾)           ← Thresholded proposals
+B̂⁽¹⁾ ← FilterDetections(Ŷ⁽¹⁾)           # Candidate FSU proposals
     ↓
 For each bᵢ ∈ B̂⁽¹⁾:
-    X'ᵢ ← RoIAlign(X, bᵢ)                ← 7×7 feature extraction
-    Ŷᵢ⁽²⁾ ← MLDR-Head(X'ᵢ)               ← Stage 2: Sigmoid multi-label
+    X'ᵢ ← RoIAlign({P₃', P₄', P₅'}, bᵢ)  # 7×7 feature pooling
+    Ŷᵢ⁽²⁾ ← MLDR-Head(X'ᵢ)               # Stage 2: all 6 classes (sigmoid)
     ↓
-Ŷ ← Soft-NMS(Ŷ⁽²⁾)                      ← Class-aware overlap retention
+Ŷ ← SoftNMS(Ŷ⁽²⁾)                       # Class-aware Soft-NMS post-processing
 ```
 
 ---
 
 ## Results
 
-### Internal Dataset — Class-wise mAP₅₀₋₉₅
+### Internal Dataset: Class-wise mAP₅₀₋₉₅ (n=105)
 
 | Model | DDD | IVDₙ | SS | SP | LDB | TDB | **mAP₅₀₋₉₅** |
 |:------|:---:|:----:|:--:|:--:|:---:|:---:|:-------------:|
@@ -181,57 +175,66 @@ For each bᵢ ∈ B̂⁽¹⁾:
 | Detectron2 | 51.64 | 92.48 | 62.86 | 31.68 | 90.30 | 75.47 | 67.41 |
 | **HiTAD** | **74.05** | **95.27** | **74.61** | **91.49** | **91.33** | **82.62** | **84.90** |
 
-### External Dataset — Cross-Validation Metrics (RSNA Derivative, n=300)
+### External Dataset: RSNA Cohort (n=300 Scans, 2,562 Labels)
 
 | Model | Accuracy | Macro F1 | Weighted F1 | Cohen's κ | MCC |
 |:------|:--------:|:--------:|:-----------:|:---------:|:---:|
 | YOLOv8m | 0.7789 | 0.7684 | 0.7915 | 0.7017 | 0.7172 |
 | YOLOv9m | 0.8208 | 0.6882 | 0.8283 | 0.7260 | 0.7426 |
-| YOLOv12m | 0.7727 | 0.7684 | 0.7853 | 0.6938 | 0.7098 |
+| YOLOv10m | 0.7783 | 0.7548 | 0.7916 | 0.7005 | 0.7159 |
+| YOLO11m | 0.7840 | 0.7670 | 0.7981 | 0.7081 | 0.7236 |
+| YOLO12m | 0.7727 | 0.7684 | 0.7853 | 0.6938 | 0.7098 |
 | YOLOv26m | 0.7784 | 0.7445 | 0.7899 | 0.7002 | 0.7157 |
-| RT-DETR-L | 0.7678 | 0.7554 | 0.7826 | 0.6886 | 0.7052 |
-| Detectron2 | 0.7682 | 0.7559 | 0.7831 | 0.6891 | 0.7057 |
+| YOLOv8m-Seg | 0.7671 | 0.7615 | 0.7821 | 0.6878 | 0.7042 |
+| YOLO11m-Seg | 0.7614 | 0.7503 | 0.7754 | 0.6802 | 0.6958 |
 | UNet++ | 0.7281 | 0.6231 | 0.7431 | 0.6369 | 0.6516 |
+| SwinUNet | 0.6759 | 0.5779 | 0.6910 | 0.5875 | 0.6011 |
+| TransUNet | 0.6854 | 0.5862 | 0.7007 | 0.5979 | 0.6119 |
+| RT-DETR-L | 0.7678 | 0.7554 | 0.7826 | 0.6886 | 0.7052 |
+| RT-DETR-X | 0.7367 | 0.5785 | 0.7217 | 0.6433 | 0.6683 |
+| Detectron2 | 0.7682 | 0.7559 | 0.7831 | 0.6891 | 0.7057 |
 | **HiTAD** | **0.8493** | **0.7834** | **0.8613** | **0.7725** | **0.7896** |
 
 ### Training & Computational Complexity
 
-All models trained with identical configuration: 200 epochs, batch size 32, 384×384 resolution, NVIDIA RTX 4070 GPU.
+All models trained for 200 epochs at $384\times384$ resolution (SwinUNet and TransUNet at $224\times224$; Detectron2 at batch size 4; others at batch size 32) on an NVIDIA RTX 4070 (8 GB VRAM). End-to-end latency covers I/O, preprocessing, inference, and Soft-NMS.
 
-| Model | Params (M) | GFLOPs | Time/Epoch (s) | Total Time (hrs) |
-|:------|:----------:|:------:|:--------------:|:----------------:|
-| YOLOv8m | 48.44 | 28.33 | 12.14 | 0.67 |
-| YOLOv9m | 39.99 | 27.73 | 13.86 | 0.77 |
-| YOLOv10m | 32.77 | 22.84 | 13.28 | 0.74 |
-| YOLOv11m | 35.63 | 24.36 | 12.84 | 0.71 |
-| YOLOv12m | 37.58 | 24.17 | 16.96 | 0.94 |
-| YOLOv26m | 37.44 | 26.69 | 15.82 | 0.88 |
-| UNet++ (ResNet-50) | 48.99 | 29.04 | 14.31 | 0.80 |
-| SwinUNet (Swin-Tiny) | 31.63 | 5.07 | 17.02 | 0.95 |
-| TransUNet (ViT) | 28.13 | 5.54 | 15.38 | 0.86 |
-| RT-DETR-L | 55.19 | 34.49 | 74.14 | 4.12 |
-| RT-DETR-X | 117.27 | 78.81 | 89.23 | 4.96 |
-| Detectron2 (R50-FPN) | 71.74 | 42.23 | 22.47 | 1.25 |
-| **HiTAD** | **32.19** | **33.20** | **19.38** | **1.08** |
+| Model | Params (M) | GFLOPs | Time/Epoch (s) | Total Time (h) | Peak VRAM (GB) | Latency (ms) |
+|:------|:----------:|:------:|:--------------:|:--------------:|:--------------:|:------------:|
+| YOLOv8m | 48.44 | 28.33 | 12.14 | 0.67 | 4.94 | 482 |
+| YOLOv9m | 39.99 | 27.73 | 13.86 | 0.77 | 5.84 | 432 |
+| YOLOv10m | 32.77 | 22.84 | 13.28 | 0.74 | 6.24 | 410 |
+| YOLO11m | 35.63 | 24.36 | 12.84 | 0.71 | 5.91 | 393 |
+| YOLO12m | 37.58 | 24.17 | 16.96 | 0.94 | 6.95 | 398 |
+| YOLOv26m | 37.44 | 26.69 | 15.82 | 0.88 | -- | -- |
+| YOLOv8m-Seg | 50.69 | 39.59 | 15.61 | 0.87 | -- | -- |
+| YOLO11m-Seg | 39.02 | 44.28 | 18.52 | 1.03 | -- | -- |
+| UNet++ (ResNet-50) | 48.99 | 29.04 | 14.31 | 0.80 | -- | -- |
+| SwinUNet (Swin-Tiny) | 31.63 | 5.07 | 17.02 | 0.95 | -- | -- |
+| TransUNet (ViT) | 28.13 | 5.54 | 15.38 | 0.86 | -- | -- |
+| RT-DETR-L | 55.19 | 34.49 | 74.14 | 4.12 | -- | -- |
+| RT-DETR-X | 117.27 | 78.81 | 89.23 | 4.96 | -- | -- |
+| Detectron2 (R50-FPN) | 71.74 | 42.23 | 22.47 | 1.25 | 2.20 | -- |
+| **HiTAD** | **32.19** | **33.20** | **19.38** | **1.08** | **7.01** | **486** |
 
-> HiTAD achieves the highest mAP with **32.19M parameters** — 33.5% fewer than YOLOv8m — while maintaining comparable training time to standard YOLO variants. RT-DETR variants exhibit 6.15× more training overhead despite comparable parameter counts, attributable to the transformer encoder's quadratic $\mathcal{O}(n^2)$ self-attention complexity.
+> HiTAD uses **32.19M parameters** (33.5% fewer than YOLOv8m), 7.01 GB peak VRAM (6.92 GB mean), and 486 ms end-to-end latency, finishing 200 epochs in 1.08 h compared with 4.12 h (RT-DETR-L) and 4.96 h (RT-DETR-X).
 
 ### Clinical Validation
 
-Comparison against expert clinicians (n=2,994 annotations across 350 images):
+Comparison against three independent clinicians ($N=2,994$ instances across 350 scans: 50 internal test + 300 external RSNA):
 
-| Condition | HiTAD Sen | HiTAD Spe | Clinician 1 Sen | Clinician 1 Spe | Clinician 2 Sen | Clinician 2 Spe |
-|:----------|:------------:|:-------------:|:---------------:|:---------------:|:---------------:|:---------------:|
-| DDD | 0.778 | 0.945 | 0.893 | 0.970 | 0.765 | 0.960 |
-| IVDₙ | 0.907 | 0.980 | 0.930 | 0.991 | 0.914 | 0.957 |
-| SS | 0.953 | 0.990 | 0.975 | 1.000 | 0.956 | 1.000 |
-| SP | 0.847 | **1.000** | 1.000 | 1.000 | 0.953 | 1.000 |
-| LDB | 0.838 | 0.950 | 0.897 | 0.960 | 0.864 | 0.955 |
-| TDB | 0.796 | 0.989 | 0.913 | 0.993 | 0.777 | 0.988 |
-| **Overall** | **0.881** | **0.976** | 0.930 | 0.986 | 0.890 | 0.978 |
-| **Time/scan** | **0.48s** | | 87.67s | | 92.43s | |
+| Condition | HiTAD Sen / Spe / κ | Clinician 1 (>15 yr) Sen / Spe / κ | Clinician 2 (<10 yr) Sen / Spe / κ | Clinician 3 (>12 yr) Sen / Spe / κ |
+|:----------|:-------------------:|:----------------------------------:|:----------------------------------:|:----------------------------------:|
+| DDD | 0.778 / 0.945 / 0.679 | 0.893 / 0.970 / 0.828 | 0.765 / 0.960 / 0.713 | 0.789 / 0.973 / 0.770 |
+| IVDₙ | 0.907 / 0.980 / 0.899 | 0.930 / 0.991 / 0.932 | 0.914 / 0.957 / 0.872 | 0.911 / 0.947 / 0.855 |
+| SS | 0.953 / 0.990 / 0.949 | 0.975 / 1.000 / 0.983 | 0.956 / 1.000 / 0.970 | 0.974 / 1.000 / 0.982 |
+| SP | 0.847 / 1.000 / 0.915 | 1.000 / 1.000 / 1.000 | 0.953 / 1.000 / 0.975 | 0.977 / 1.000 / 0.988 |
+| LDB | 0.838 / 0.950 / 0.784 | 0.897 / 0.960 / 0.846 | 0.864 / 0.955 / 0.812 | 0.882 / 0.969 / 0.854 |
+| TDB | 0.796 / 0.989 / 0.743 | 0.913 / 0.993 / 0.866 | 0.777 / 0.988 / 0.724 | 0.854 / 0.986 / 0.749 |
+| **Overall** | 0.881 / 0.976 / 0.843 | **0.930 / 0.986 / 0.908** | 0.890 / 0.978 / 0.855 | 0.904 / 0.981 / 0.873 |
+| **Time/scan** | **0.48s** | 87.67s | 92.43s | 88.44s |
 
-> HiTAD achieves clinical-grade sensitivity (88.1%) and specificity (97.6%), comparable to expert clinicians, while being **180× faster**.
+> In paired case-level tests ($\alpha = 0.0083$), HiTAD overall accuracy (`0.881`) did not differ significantly from Clinician 2 (`0.890`, `p = 0.265`), while Clinician 1 (`0.930`, `p < 0.001`) and Clinician 3 (`0.904`, `p = 0.004`) scored higher. HiTAD runs in `0.48 s` per scan versus `87.67–92.43 s` for clinicians.
 
 ### Qualitative Results
 
@@ -261,39 +264,39 @@ Comparison against expert clinicians (n=2,994 annotations across 350 images):
 <sub><b>Qualitative Comparison.</b> HiTAD correctly identifies overlapping pathologies (SP+LDB, SS+LDB) that the second-best baseline (YOLOv26) misses or over-predicts.</sub>
 </div>
 
-### Explainability — LayerCAM Visualizations
+### Explainability: LayerCAM Visualizations
 
 <div align="center">
 <table>
 <tr>
-<td align="center"><img src="assets/heatmaps/hitad_ldb.png" width="145"/><br/><sub>HiTAD — LDB</sub></td>
-<td align="center"><img src="assets/heatmaps/hitad_ss.png" width="145"/><br/><sub>HiTAD — SS</sub></td>
-<td align="center"><img src="assets/heatmaps/hitad_sp.png" width="145"/><br/><sub>HiTAD — SP</sub></td>
-<td align="center"><img src="assets/heatmaps/hitad_ddd.png" width="145"/><br/><sub>HiTAD — DDD</sub></td>
-<td align="center"><img src="assets/heatmaps/hitad_all.png" width="145"/><br/><sub>HiTAD — ALL</sub></td>
+<td align="center"><img src="assets/heatmaps/hitad_ldb.png" width="145"/><br/><sub>HiTAD: LDB</sub></td>
+<td align="center"><img src="assets/heatmaps/hitad_ss.png" width="145"/><br/><sub>HiTAD: SS</sub></td>
+<td align="center"><img src="assets/heatmaps/hitad_sp.png" width="145"/><br/><sub>HiTAD: SP</sub></td>
+<td align="center"><img src="assets/heatmaps/hitad_ddd.png" width="145"/><br/><sub>HiTAD: DDD</sub></td>
+<td align="center"><img src="assets/heatmaps/hitad_all.png" width="145"/><br/><sub>HiTAD: ALL</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="assets/heatmaps/rtdetr_ldb.png" width="145"/><br/><sub>RT-DETR — LDB</sub></td>
-<td colspan="3" align="center"><img src="assets/heatmaps/rtdetr_all.png" width="145"/><br/><sub>RT-DETR — ALL</sub></td>
-<td align="center"><img src="assets/heatmaps/unetpp_all.png" width="145"/><br/><sub>UNet++ — ALL</sub></td>
+<td align="center"><img src="assets/heatmaps/rtdetr_ldb.png" width="145"/><br/><sub>RT-DETR: LDB</sub></td>
+<td colspan="3" align="center"><img src="assets/heatmaps/rtdetr_all.png" width="145"/><br/><sub>RT-DETR: ALL</sub></td>
+<td align="center"><img src="assets/heatmaps/unetpp_all.png" width="145"/><br/><sub>UNet++: ALL</sub></td>
 </tr>
 </table>
-<sub><b>LayerCAM Visualizations.</b> HiTAD demonstrates superior anatomical localization — concentrated activation hotspots precisely target the IVD center and posterior annulus fibrosus for LDB, with fine discrimination between overlapping pathologies. RT-DETR shows diffuse centric activation; UNet++ fails to distinguish pathological boundaries.</sub>
+<sub><b>LayerCAM Visualizations.</b> HiTAD activations focus on posterior annulus regions (LDB), vertebral margins (SP), and focal canal narrowing (SS) via Stage-2 7×7 RoIAlign, whereas RT-DETR and UNet++ exhibit diffuse activations.</sub>
 </div>
 
-### Ablation Study
+### Ablation Study (Internal Test Split, n=105)
 
-| Variant | GELAN | R-ELAN | A² | MLDR | Soft-NMS | mAP₅₀₋₉₅ | Macro F1 | GPU (GB) |
-|:--------|:-----:|:------:|:--:|:----:|:--------:|:---------:|:--------:|:--------:|
-| **HiTAD (Full)** | ✓ | ✓ | ✓ | ✓ | ✓ | **84.90** | **0.833** | 6.92 |
-| w/o A² | ✓ | ✓ | ✗ | ✓ | ✓ | 82.13 | 0.801 | 6.70 |
-| w/o R-ELAN | ✓ | ✗ | ✓ | ✓ | ✓ | 81.47 | 0.795 | 6.59 |
-| w/o MLDR | ✓ | ✓ | ✓ | ✗ | ✓ | 81.09 | 0.783 | 6.60 |
-| w/o Soft-NMS | ✓ | ✓ | ✓ | ✓ | ✗ | 82.65 | 0.809 | 6.92 |
-| w/o A² & MLDR | ✓ | ✓ | ✗ | ✗ | ✓ | 79.82 | 0.760 | 6.55 |
-| YOLOv12 (Baseline) | ✗ | ✓ | ✓ | ✗ | ✗ | 79.79 | 0.795 | 6.86 |
+| Variant | GELAN | R-ELAN | A² | MLDR | Soft-NMS | mAP₅₀₋₉₅ | Macro F1 | VRAM (GB) | TT (h) |
+|:--------|:-----:|:------:|:--:|:----:|:--------:|:---------:|:--------:|:---------:|:------:|
+| **HiTAD (Proposed)** | ✓ | ✓ | ✓ | ✓ | ✓ | **84.90** | **0.833** | 6.92 | 1.08 |
+| w/o A² | ✓ | ✓ | ✗ | ✓ | ✓ | 82.13 | 0.801 | 6.70 | 1.05 |
+| w/o R-ELAN | ✓ | ✗ | ✓ | ✓ | ✓ | 81.47 | 0.795 | 6.59 | 0.98 |
+| w/o MLDR | ✓ | ✓ | ✓ | ✗ | ✓ | 81.09 | 0.783 | 6.60 | 1.00 |
+| w/o Soft-NMS | ✓ | ✓ | ✓ | ✓ | ✗ | 82.65 | 0.809 | 6.92 | 1.10 |
+| w/o A² & MLDR | ✓ | ✓ | ✗ | ✗ | ✓ | 79.82 | 0.760 | **6.55** | 0.97 |
+| YOLOv12 (Baseline) | ✗ | ✓ | ✓ | ✗ | ✗ | 79.79 | 0.795 | 6.86 | **0.94** |
 
-> The bi-staged detection head (MLDR) contributes the largest individual improvement (+3.81% mAP), while combined removal of A² and MLDR causes the most severe degradation (−5.08% mAP), confirming their synergistic interaction.
+> Omitting MLDR produces the largest single-module drop (-3.81 mAP points to 81.09%), removing A² lowers mAP by 2.77 points, disabling Soft-NMS reduces mAP to 82.65%, and removing both A² and MLDR drops mAP to 79.82%.
 
 ---
 
@@ -305,13 +308,13 @@ As a post-detection step, HiTAD performs automated **Meyerding severity grading*
 2. **Extract** HOG descriptors (9 orientation bins, $8 \times 8$ cells, $2 \times 2$ blocks)
 3. **Classify** using a Random Forest trained on HOG features
 
-**Results:** 86.11% accuracy on the test split ($n_{\text{test}}=36$), correctly grading 31/36 cases.
+**Results:** 86.11% accuracy on the test split ($n_{\text{test}}=36$), correctly grading 31/36 cases across 122 SP instances.
 
 | Grade | Count | Percentage |
 |:-----:|:-----:|:----------:|
-| Grade I | 93 | 76.4% |
-| Grade II | 28 | 22.7% |
-| Grade III | 1 | 0.9% |
+| Grade I | 93 | 76.2% |
+| Grade II | 28 | 22.9% |
+| Grade III | 1 | 0.8% |
 
 <div align="center">
 <img src="assets/disorders/meyerding.png" width="250"/>
@@ -373,7 +376,9 @@ configs/                       YAML dataset configurations
 └── data_pfirrmann.yaml        13-class (anatomy + disorders)
 
 assets/                        Figures used in this README
-docs/                          Graphical abstract
+docs/
+├── GraphicalAbstract.png      Graphical abstract
+└── Supplementary.pdf          Electronic supplementary material (Algorithms S1-S2, Table S1)
 tests/                         Unit tests
 ```
 
@@ -410,9 +415,6 @@ pip install -e ".[all]"
 ```bash
 # Detectron2 (CUDA 11.8, PyTorch 2.0)
 pip install detectron2 -f https://dl.fbaipublicfiles.com/detectron2/wheels/cu118/torch2.0/index.html
-
-# RF-DETR
-pip install rfdetr
 ```
 
 ---
@@ -421,7 +423,7 @@ pip install rfdetr
 
 ### Internal Dataset
 
-Download the [publicly available multi-disorder dataset](https://data.mendeley.com/datasets/9j9hmy8kbn/1) (1,038 MRI images, 8,991 annotations):
+Download the [publicly available multi-disorder dataset](https://data.mendeley.com/datasets/9j9hmy8kbn/1) (`1,038` MR images from `515` unique patients, `8,991` annotations). Of the `1,038` images, `1,030` are paired T1- and T2-weighted mid-sagittal slices (`515` T1 + `515` T2, one each per patient), and `8` are adjacent parasagittal T1 slices from $\pm 1$ slice positions in four patients. Partitioning (`70% / 20% / 10%`) is enforced at the patient level:
 
 ```
 data/
@@ -435,7 +437,7 @@ data/
     └── test/     (105 label files)
 ```
 
-Each label file follows YOLO format — one annotation per line:
+Each label file follows YOLO format (one annotation per line):
 ```
 class_id  cx  cy  w  h
 ```
@@ -454,7 +456,7 @@ For cross-validation, 300 mid-sagittal T2-weighted images were extracted from th
 | TDB | 89 | 3.49% |
 | SP | 72 | 2.84% |
 
-### COCO Format Conversion (for Detectron2 / RF-DETR)
+### COCO Format Conversion (for Detectron2)
 
 ```bash
 python tools/convert_yolo_to_coco.py \
@@ -468,7 +470,7 @@ python tools/convert_yolo_to_coco.py \
 ### Training HiTAD
 
 ```bash
-# V3.3 (recommended — highest performance)
+# V3.3 (recommended, highest performance)
 python tools/train.py --model v33 \
     --data configs/data_disorders.yaml \
     --epochs 200 --batch 32 --img-size 384 \
@@ -547,12 +549,12 @@ model.load_state_dict(torch.load("checkpoints/best.pt"))
 model.eval()
 
 gradcam = GradCAM(model)
-heatmap, meta = gradcam.generate(input_tensor, class_idx=4)  # LDB
+heatmap, meta = gradcam.generate(input_tensor, class_idx=1)  # LDB
 overlay = visualize_gradcam(image_bgr, heatmap)
 gradcam.remove_hooks()
 ```
 
-### Robustness Testing
+### MRI Degradation Testing
 
 ```python
 from external_validation.robustness import RobustnessEvaluator
@@ -565,11 +567,7 @@ results = evaluator.evaluate_robustness_suite(image_bgr)
 
 ### Meyerding Grading (Post-Detection)
 
-```python
-from hitad.utils.pfirrmann import get_pfirrmann_grade
-# Automated severity grading via HOG + Random Forest
-# Applied to detected SP bounding boxes
-```
+Detected SP bounding boxes (`class_id=5`) are cropped, resampled to $128 \times 128$, encoded with HOG descriptors ($9$ orientation bins, $8\times8$ cells, $2\times2$ blocks), and graded (Grade I--III) with a Random Forest classifier (Algorithm S2 in [Supplementary.pdf](docs/Supplementary.pdf)).
 
 ---
 
@@ -577,7 +575,7 @@ from hitad.utils.pfirrmann import get_pfirrmann_grade
 
 The interactive application for HiTAD and the comparison models is maintained as a separate repository, **SDD: Spine Disorder Detective**: https://github.com/farhatmasood/SDD-Spine-Disorder-Detective
 
-It provides single-image inference, GradCAM attention maps, robustness testing under simulated MRI degradations, batch processing and training-curve plots, and ships with the trained checkpoints and sample mid-sagittal slices.
+It provides single-image inference, GradCAM attention maps, degradation testing under simulated MRI artifacts, batch processing and training-curve plots, and ships with the trained checkpoints and sample mid-sagittal slices.
 
 ---
 
@@ -614,14 +612,10 @@ If you use this code or dataset in your research, please cite:
 
 ```bibtex
 @article{masood2026HiTAD,
-  title     = {A Clinically Validated Hierarchical Two-Stage Attention-Enhanced Architecture for Multi-Label Overlapping Spinal Disorder Detection},
+  title     = {HiTAD: A Clinically Validated Hierarchical Two-Stage Attention Detection Architecture for Resolving Multi-Label Overlapping Spinal Disorders},
   author    = {Masood, Rao Farhat and Taj, Imtiaz Ahmad},
   journal   = {Under Review},
-  year      = {2026},
-  volume    = {XX},
-  number    = {XX},
-  pages     = {XX--XX},
-  doi       = {XX}
+  year      = {2026}
 }
 
 @misc{masood2025dataset,
@@ -634,7 +628,7 @@ If you use this code or dataset in your research, please cite:
   url       = {https://data.mendeley.com/datasets/9j9hmy8kbn/1}
 }
 
-@inproceedings{masood2022vertebral,
+@article{masood2022vertebral,
   title     = {Deep learning based vertebral body segmentation with extraction 
                of spinal measurements and disorder disease classification},
   author    = {Masood, Rao Farhat and Taj, Imtiaz Ahmad and Khan, M. B. 
